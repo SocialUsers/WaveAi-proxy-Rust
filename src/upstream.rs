@@ -157,7 +157,7 @@ impl Keyring {
         for kc in &cfg.upstream.keys {
             let secret = std::env::var(&kc.secret_env).map_err(|_| {
                 format!(
-                    "environment variable '{}' is not set — set it first: $env:{} = \"wave-...\"",
+                    "environment variable '{}' is not set — set it first: $env:{} = \"Your Wave Key\"",
                     kc.secret_env, kc.secret_env
                 )
             })?;

@@ -40,7 +40,7 @@ if (-not $env:WAVE_KEY_1) {
         Write-Host "[i] using the key from .secrets\wave_key.txt" -ForegroundColor DarkGray
     } else {
         Write-Host "[!] No key found (WAVE_KEY_1)" -ForegroundColor Yellow
-        Write-Host "    Set it permanently:  setx WAVE_KEY_1 `"wave-...`"  then open a new terminal" -ForegroundColor DarkGray
+        Write-Host "    Set it permanently:  setx WAVE_KEY_1 `"Your Wave Key`"  then open a new terminal" -ForegroundColor DarkGray
         $secure = Read-Host "    Paste the key here (it will not be echoed)" -AsSecureString
         $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
         try {

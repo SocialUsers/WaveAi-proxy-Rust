@@ -23,7 +23,7 @@ cd C:\Users\zone0\waveai-proxy
 To set the key permanently instead of relying on a file:
 
 ```powershell
-setx WAVE_KEY_1 "wave-xxxxxxxxxxxx"
+setx WAVE_KEY_1 "Your Wave Key"
 # open a new terminal, then run .\run.ps1
 ```
 

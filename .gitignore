@@ -1,4 +1,5 @@
 target/
-.secrets/
+.secrets/*
+!.secrets/wave_key.txt.example
 Cargo.lock.bak
 *.log
