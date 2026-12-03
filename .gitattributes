@@ -1,0 +1,10 @@
+# Normalize line endings: LF in the repository, regardless of platform.
+* text=auto eol=lf
+
+# Windows scripts are safer with CRLF for the end user, but keep LF in the repo
+# so the file stays pure ASCII with no surprises.
+*.ps1 text eol=lf
+
+# Binary-ish files
+*.exe binary
+*.png binary

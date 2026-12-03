@@ -1,0 +1,33 @@
+# Failure-mode test config: points at a dead upstream to exercise
+# fail-fast behaviour and the circuit breaker.
+# Run with:  $env:WAVE_PROXY_CONFIG = "config/failtest.toml"
+
+[server]
+bind = "127.0.0.1:8788"
+
+[upstream]
+base_url = "http://127.0.0.1:1"     # nothing listens here -> connection refused
+connect_timeout_ms = 1000
+ttfb_timeout_ms = 2000
+total_timeout_ms = 5000
+
+[[upstream.keys]]
+id = "k1"
+secret_env = "WAVE_KEY_1"
+max_inflight = 8
+
+[limits]
+global_max_inflight = 16
+
+[retry]
+max_attempts = 1
+base_backoff_ms = 50
+
+[breaker]
+error_ratio_threshold = 0.5
+window_secs = 30
+min_samples = 3
+open_for_secs = 8
+
+[telemetry]
+log_level = "warn"

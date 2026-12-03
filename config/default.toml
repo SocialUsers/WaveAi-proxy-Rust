@@ -1,0 +1,61 @@
+# WaveAI Proxy — defaults
+# The upstream key comes from an environment variable only (see secret_env below).
+
+[server]
+bind = "127.0.0.1:8787"        # personal use on this machine -> bind localhost only
+max_body_bytes = 4194304       # 4 MiB
+graceful_shutdown_ms = 10000   # hard cap on draining after Ctrl+C
+
+[upstream]
+base_url = "https://api.usewave.ai"
+connect_timeout_ms = 3000      # TCP/TLS connect
+ttfb_timeout_ms = 180000       # wait for the first byte (reasoning models think for a while)
+idle_stream_timeout_ms = 90000 # silent for this long mid-stream -> treat as dead
+total_timeout_ms = 600000      # overall cap for non-stream requests
+pool_max_idle_per_host = 64
+tcp_keepalive_secs = 30
+
+[[upstream.keys]]
+id = "k1"
+secret_env = "WAVE_KEY_1"
+max_inflight = 32
+
+[limits]
+global_max_inflight = 128
+queue_depth = 256
+
+[retry]
+max_attempts = 3
+base_backoff_ms = 150
+budget_ratio = 0.10          # never retry more than 10% of traffic (+ a burst of 10)
+
+[breaker]
+error_ratio_threshold = 0.5
+window_secs = 30
+min_samples = 20
+open_for_secs = 15
+
+[stream]
+heartbeat_ms = 15000         # SSE comment lines so intermediates do not cut the stream
+
+[cache]
+models_ttl_secs = 300
+
+[telemetry]
+log_level = "info"
+
+[models]
+# When a client sends a Claude Code style model name (e.g. claude-sonnet-4-5-20250929)
+# and it matches no alias, fall back to this model.
+# Note: at the time of testing, anthropic/claude-opus-5.5 had exhausted its shared
+#       token budget (429), so haiku is the default. Switch to claude-opus-5.5 once
+#       the budget is available again.
+default_anthropic = "anthropic/claude-haiku-5.5"
+
+[models.aliases]
+# Your own aliases: the name the client sends = the name the upstream knows.
+"claude-opus-5.5" = "anthropic/claude-opus-5.5"
+"claude-haiku-5.5" = "anthropic/claude-haiku-5.5"
+"gpt-6.2" = "openai/gpt-6.2-astra"
+"kimi" = "moonshotai/kimi-k2.7-code"
+"glm" = "zhipu/glm-5.4"
